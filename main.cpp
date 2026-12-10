@@ -58,3 +58,58 @@ void showMenu(const vector<menuItemType>& menuList) {
 
 }
 
+void printCheck(const vector<menuItemType>& menuList, const vector<OrderItem>& orderList) {
+    if (orderList.empty()) {
+        cout << "\nUzsakymas tuscias, cekis nesuformuotas." << endl;
+        return;
+    }
+
+
+    double tarpineSuma = 0.0;
+    for (size_t i = 0; i < orderList.size(); i++) {
+        int idx = orderList[i].itemIndex;
+        int count = orderList[i].count;
+        tarpineSuma += menuList[idx].menuPrice * count;
+    }
+
+    double pvm = tarpineSuma * 0.21;
+    double galutineSuma = tarpineSuma + pvm;
+
+    ofstream fout("receipt.txt");
+    if (!fout.is_open()) {
+        cout << "Klaida: nepavyko sukurti failo receipt.txt!" << endl;
+    }
+
+    cout << "\n Sveiki atvyke i restorana \"Saigonas\"\n" << endl;
+    if (fout.is_open()) {
+        fout << "Sveiki atvyke i restorana \"Saigonas\"\n" << endl;
+    }
+
+    for (size_t i = 0; i < orderList.size(); i++) {
+        int idx = orderList[i].itemIndex;
+        int count = orderList[i].count;
+        double lineTotal = menuList[idx].menuPrice * count;
+
+        cout << count << " " << menuList[idx].menuItem << " "
+        << fixed << setprecision(2) << lineTotal << " $" << endl;
+
+        if (fout.is_open()) {
+            fout << count << " " << menuList[idx].menuItem << " "
+            << fixed << setprecision(2) << lineTotal << " $" << endl;
+        }
+    }
+
+    cout << "\nTarpine suma   " << fixed << setprecision(2) << tarpineSuma << "$" << endl;
+    cout << "Mokesciai (21%)  " << fixed << setprecision(2) << pvm << "$" << endl;
+    cout << "Galutine suma    " << fixed << setprecision(2) << galutineSuma << "$" << endl;
+
+    if (fout.is_open()) {
+        fout << "\nTarpine suma   " << fixed << setprecision(2) << tarpineSuma << "$" << endl;
+        fout << "Mokesciai (21%)  " << fixed << setprecision(2) << pvm << "$" << endl;
+        fout << "Galutine suma    " << fixed << setprecision(2) << galutineSuma << "$" << endl;
+        fout.close();
+        cout << "Cekis sekmingai issaugotas faile receipt.txt" << endl;
+    }
+}
+
+
