@@ -113,3 +113,51 @@ void printCheck(const vector<menuItemType>& menuList, const vector<OrderItem>& o
 }
 
 
+int main() {
+    vector<menuItemType> menuList;
+    getData("meniu.txt", menuList);
+
+    if (menuList.empty()) {
+        cout << "Meniu sarasas tuscias arba failas nerastas!" << endl;
+        return 1;
+    }
+
+    showMenu(menuList);
+
+    vector<OrderItem> orderList;
+    int choice;
+
+    do {
+        cout << "\nIveskite patiekalo numeri (0 - baigti): ";
+        cin >> choice;
+
+        if (choice == 0) {
+            break;
+        }
+        else if (choice < 1 || choice > static_cast<int>(menuList.size())) {
+            cout << "Klaida: Neteisingas patiekalo numeris. Iveskite skaiciu nuo 1 iki " << menuList.size() << "." << endl;
+        }
+        else {
+            int count;
+            cout << "Iveskite porciju skaiciu: ";
+            cin >> count;
+
+            if (count <= 0) {
+                cout << "Klaida: Porciju skaicius turi buti didesnis uz 0!" << endl;
+            } else {
+                OrderItem order;
+                order.itemIndex = choice - 1;
+                order.count = count;
+                orderList.push_back(order);
+
+                cout << "Uzsakyta: " << menuList[order.itemIndex].menuItem << " (" << count << " porcija(-os))" << endl;
+            }
+        }
+    } while (choice != 0);
+
+    cout << "\nUzsakymas baigtas. Viso pasirinkta poziciju: " << orderList.size() << endl;
+
+    printCheck(menuList, orderList);
+
+    return 0;
+}
